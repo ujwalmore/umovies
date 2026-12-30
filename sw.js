@@ -1,0 +1,4 @@
+const MAP={"/assets/index-qimg1o0u.js": ["/assets/parts/index-qimg1o0u.js.part0.txt", "/assets/parts/index-qimg1o0u.js.part1.txt", "/assets/parts/index-qimg1o0u.js.part2.txt", "/assets/parts/index-qimg1o0u.js.part3.txt", "/assets/parts/index-qimg1o0u.js.part4.txt", "/assets/parts/index-qimg1o0u.js.part5.txt"]};
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);const p=MAP[u.pathname]||MAP[u.pathname.toLowerCase()];if(p){e.respondWith((async()=>{const texts=await Promise.all(p.map(x=>fetch(x).then(r=>r.text())));return new Response(texts.join(''),{headers:{'Content-Type':'text/javascript'}});})());}else if(u.pathname.startsWith('/assets/')&&u.pathname!==u.pathname.toLowerCase()){e.respondWith(fetch(u.pathname.toLowerCase()));}});

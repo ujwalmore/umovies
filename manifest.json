@@ -1,0 +1,16 @@
+{
+  "short_name": "UMovies",
+  "name": "UMovies - Premium Movie Discovery",
+  "icons": [
+    {
+      "src": "/umovies-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#080810",
+  "theme_color": "#080810",
+  "display": "standalone",
+  "orientation": "portrait"
+}
